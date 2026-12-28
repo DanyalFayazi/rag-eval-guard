@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-eval-guard"
+version = "0.1.0"
+description = "Offline-testable RAG pipeline with automated evaluation harness and guardrails for European energy and regulatory documents."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Danyal Fayazi", email = "danyalfayazi7@gmail.com" }]
+requires-python = ">=3.10"
+keywords = [
+    "rag",
+    "evaluation",
+    "guardrails",
+    "pii-redaction",
+    "prompt-injection",
+    "retrieval",
+    "bm25",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/DanyalFayazi/rag-eval-guard"
+Repository = "https://github.com/DanyalFayazi/rag-eval-guard"
+Issues = "https://github.com/DanyalFayazi/rag-eval-guard/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
