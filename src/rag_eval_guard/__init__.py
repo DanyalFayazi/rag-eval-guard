@@ -8,6 +8,12 @@ from rag_eval_guard.data import (
     load_document,
     load_documents,
 )
+from rag_eval_guard.generation import (
+    Citation,
+    GroundedAnswer,
+    answer_with_guardrails,
+    format_grounded_answer,
+)
 from rag_eval_guard.guardrails import (
     GuardDecision,
     InjectionCheckResult,
@@ -33,8 +39,10 @@ __version__ = "0.1.0"
 __all__ = [
     "BM25Index",
     "Chunk",
+    "Citation",
     "Document",
     "Embedder",
+    "GroundedAnswer",
     "GuardDecision",
     "HashedNgramEmbedder",
     "HybridRetriever",
@@ -45,10 +53,12 @@ __all__ = [
     "RetrievalResult",
     "SemanticIndex",
     "__version__",
+    "answer_with_guardrails",
     "check_prompt_injection",
     "chunk_document",
     "chunk_documents",
     "filter_safe_chunks",
+    "format_grounded_answer",
     "guard_query",
     "load_document",
     "load_documents",
